@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSUB Student Portal — Connect with Advisor</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .escalation-hero {
+      background: linear-gradient(135deg, #003366, #1565c0);
+      color: #fff;
+      border-radius: 12px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .escalation-hero .phone-icon {
+      font-size: 3rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .escalation-hero h1 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .escalation-hero p {
+      color: rgba(255,255,255,0.8);
+      font-size: 0.95rem;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .phone-number-display {
+      background: #FFC72C;
+      color: #003366;
+      border-radius: 10px;
+      padding: 1.5rem;
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .phone-number-display .phone-num {
+      font-size: 2.2rem;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+    }
+
+    .phone-number-display .phone-label {
+      font-size: 0.85rem;
+      color: #004080;
+      margin-top: 0.25rem;
+    }
+
+    .phone-number-display .hours {
+      font-size: 0.82rem;
+      color: #555;
+      margin-top: 0.5rem;
+    }
+
+    .case-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #003366;
+      color: #FFC72C;
+      border-radius: 8px;
+      padding: 0.5rem 1.25rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 1.5rem;
+    }
+
+    .agent-brief {
+      background: #f7f9fc;
+      border: 1px solid #dde3ee;
+      border-left: 4px solid #003366;
+      border-radius: 0 8px 8px 0;
+      padding: 1.25rem 1.5rem;
+    }
+
+    .agent-brief h3 {
+      color: #003366;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 1rem;
+    }
+
+    .brief-row {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 0.35rem 1rem;
+      font-size: 0.88rem;
+      border-bottom: 1px solid #eaecf0;
+      padding: 0.5rem 0;
+    }
+
+    .brief-row:last-child { border-bottom: none; }
+    .brief-label { font-weight: 700; color: #003366; }
+    .brief-value { color: #333; }
+
+    .escalation-steps {
+      display: flex;
+      gap: 0;
+      margin-bottom: 1.5rem;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #dde3ee;
+    }
+
+    .step {
+      flex: 1;
+      background: #fff;
+      padding: 1rem;
+      text-align: center;
+      border-right: 1px solid #dde3ee;
+      font-size: 0.85rem;
+    }
+
+    .step:last-child { border-right: none; }
+    .step.active { background: #e3f2fd; }
+
+    .step .step-num {
+      width: 28px;
+      height: 28px;
+      background: #003366;
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin: 0 auto 0.4rem;
+    }
+
+    .step.active .step-num { background: #1565c0; }
+    .step.done .step-num { background: #2e7d32; }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+    <nav class="navbar">
+      <a class="navbar-brand" href="dashboard.html">
+        <div class="navbar-logo">CS</div>
+        <span>MyCSUB &mdash; <span class="brand-accent">Student Portal</span></span>
+      </a>
+      <ul class="navbar-nav">
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="register.html">Register</a></li>
+        <li><a href="financial-aid.html">Financial Aid</a></li>
+        <li><a href="index.html" class="btn-nav">Sign Out</a></li>
+      </ul>
+    </nav>
+
+    <main class="main-content">
+
+      <!-- Progress Steps -->
+      <div class="escalation-steps mb-3">
+        <div class="step done">
+          <div class="step-num">&#10003;</div>
+          <div>Signed In</div>
+        </div>
+        <div class="step done">
+          <div class="step-num">&#10003;</div>
+          <div>Course Registered</div>
+        </div>
+        <div class="step done">
+          <div class="step-num">&#10003;</div>
+          <div>Aid Reviewed</div>
+        </div>
+        <div class="step active">
+          <div class="step-num">4</div>
+          <div>Connecting to Advisor</div>
+        </div>
+      </div>
+
+      <!-- Hero -->
+      <div class="escalation-hero">
+        <div class="phone-icon">&#128222;</div>
+        <h1>Connecting You to a Financial Aid Advisor</h1>
+        <p>
+          Your financial aid status is currently pending review.
+          A CSUB Financial Aid advisor can provide real-time assistance
+          and answer questions about your disbursement.
+        </p>
+      </div>
+
+      <!-- Phone Number -->
+      <div class="phone-number-display">
+        <div class="phone-label">CSUB Financial Aid Office</div>
+        <div class="phone-num">(661) 654-2160</div>
+        <div class="hours">Monday – Friday &nbsp;&middot;&nbsp; 8:00 AM – 5:00 PM PST</div>
+      </div>
+
+      <!-- Case Reference -->
+      <div class="text-center mb-3">
+        <div class="case-badge">
+          &#128196; Case Reference: <span id="caseRef">Generating...</span>
+        </div>
+        <p class="text-muted" style="font-size:0.82rem;margin-top:0.5rem;">
+          Please provide this reference number when you call. Your advisor will have your full context ready.
+        </p>
+      </div>
+
+      <!-- Agent Brief -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Agent Context Summary</span>
+          <span class="badge badge-navy">Pre-filled for your advisor</span>
+        </div>
+        <div class="agent-brief" id="agentBrief">
+          <h3>Student Information for Advisor</h3>
+
+          <div class="brief-row">
+            <span class="brief-label">Student Name</span>
+            <span class="brief-value" id="briefName">Sofia Reyes</span>
+          </div>
+          <div class="brief-row">
+            <span class="brief-label">Student ID</span>
+            <span class="brief-value" id="briefId">CSUB-2024-8847</span>
+          </div>
+          <div class="brief-row">
+            <span class="brief-label">Major</span>
+            <span class="brief-value">Political Science (B.A.) — Junior</span>
+          </div>
+          <div class="brief-row">
+            <span class="brief-label">Inquiry Type</span>
+            <span class="brief-value">Financial Aid Disbursement Status</span>
+          </div>
+          <div class="brief-row">
+            <span class="brief-label">Recently Registered</span>
+            <span class="brief-value" id="briefCourse">—</span>
+          </div>
+          <div class="brief-row">
+            <span class="brief-label">Estimated Semester Cost</span>
+            <span class="brief-value" id="briefCost">—</span>
+          </div>
+          <div class="brief-row">
+            <span class="brief-label">Aid Package on File</span>
+            <span class="brief-value">Cal Grant B + Federal Pell Grant + CSUB First Gen Scholarship</span>
+          </div>
+          <div class="brief-row">
+            <span class="brief-label">Issue Summary</span>
+            <span class="brief-value" style="color:#c62828;font-weight:600;">
+              Aid disbursement status unavailable — currently pending review. Student needs clarification on timeline.
+            </span>
+          </div>
+          <div class="brief-row">
+            <span class="brief-label">Case Reference</span>
+            <span class="brief-value" id="briefCase">—</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center mt-2 mb-3">
+        <a href="dashboard.html" class="btn btn-outline">Return to Dashboard</a>
+      </div>
+
+    </main>
+
+    <footer class="footer">
+      &copy; 2024 California State University, Bakersfield
+    </footer>
+  </div>
+
+  <script src="js/escalation.js"></script>
+  <script src="js/chat.js"></script>
+  <div id="root"></div>
+</body>
+</html>

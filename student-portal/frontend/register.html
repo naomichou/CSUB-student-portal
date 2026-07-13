@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSUB Student Portal — Course Registration</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .course-card {
+      background: #fff;
+      border: 2px solid #dde3ee;
+      border-radius: 10px;
+      padding: 1.25rem;
+      cursor: pointer;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      position: relative;
+    }
+
+    .course-card:hover {
+      border-color: #003366;
+      box-shadow: 0 2px 12px rgba(0,51,102,0.1);
+    }
+
+    .course-card.selected {
+      border-color: #FFC72C;
+      box-shadow: 0 2px 16px rgba(255,199,44,0.3);
+      background: #fffde7;
+    }
+
+    .course-card.selected::after {
+      content: "Selected";
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      background: #FFC72C;
+      color: #003366;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 12px;
+    }
+
+    .course-card-code {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #fff;
+      background: #003366;
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      margin-bottom: 0.5rem;
+    }
+
+    .course-card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #1a1a2e;
+      margin-bottom: 0.35rem;
+    }
+
+    .course-card-desc {
+      font-size: 0.83rem;
+      color: #555;
+      margin-bottom: 0.75rem;
+      line-height: 1.5;
+    }
+
+    .course-card-meta {
+      font-size: 0.8rem;
+      color: #444;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.2rem 0.5rem;
+    }
+
+    .course-card-meta span:nth-child(odd) {
+      font-weight: 600;
+      color: #003366;
+    }
+
+    .seats-low { color: #c62828; font-weight: 700; }
+
+    .confirm-bar {
+      background: #fff;
+      border: 1px solid #dde3ee;
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .confirm-bar-info { font-size: 0.92rem; color: #333; }
+    .confirm-bar-info strong { color: #003366; }
+
+    #successBanner { margin-bottom: 1.5rem; }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+    <nav class="navbar">
+      <a class="navbar-brand" href="dashboard.html">
+        <div class="navbar-logo">CS</div>
+        <span>MyCSUB &mdash; <span class="brand-accent">Student Portal</span></span>
+      </a>
+      <ul class="navbar-nav">
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="register.html" class="active">Register</a></li>
+        <li><a href="financial-aid.html">Financial Aid</a></li>
+        <li><a href="index.html" class="btn-nav">Sign Out</a></li>
+      </ul>
+    </nav>
+
+    <main class="main-content">
+      <div class="flex-between mb-2">
+        <div>
+          <h2 class="text-navy">Course Registration</h2>
+          <p class="text-muted" style="margin:0">Fall 2026 &mdash; Select a course to add to your schedule</p>
+        </div>
+        <a href="dashboard.html" class="btn btn-outline">Back to Dashboard</a>
+      </div>
+
+      <!-- Success Banner -->
+      <div id="successBanner" class="alert alert-success hidden">
+        <span class="alert-icon">&#10003;</span>
+        <span id="successMsg"></span>
+      </div>
+
+      <!-- Loading -->
+      <div id="loadingState" class="text-center mt-3">
+        <span class="spinner"></span>
+        <p class="text-muted mt-2">Loading available courses...</p>
+      </div>
+
+      <!-- Confirm bar (hidden until selection) -->
+      <div id="confirmBar" class="confirm-bar hidden">
+        <div class="confirm-bar-info">
+          Selected: <strong id="selectedCourseName">—</strong>
+          &nbsp;&middot;&nbsp; <span id="selectedUnits">—</span> units
+          &nbsp;&middot;&nbsp; Cost: <strong id="selectedCost">—</strong>
+        </div>
+        <button class="btn btn-gold" id="confirmBtn" onclick="confirmRegistration()">
+          Confirm Registration
+        </button>
+      </div>
+
+      <!-- Course Grid -->
+      <div id="courseGrid" class="course-grid hidden"></div>
+
+      <!-- Empty state -->
+      <div id="emptyState" class="card text-center hidden">
+        <p class="text-muted mt-2">No additional courses available for registration at this time.</p>
+        <a href="dashboard.html" class="btn btn-primary mt-2">Return to Dashboard</a>
+      </div>
+    </main>
+
+    <footer class="footer">
+      &copy; 2024 California State University, Bakersfield
+    </footer>
+  </div>
+
+  <script src="js/register.js"></script>
+  <script src="js/chat.js"></script>
+  <div id="root"></div>
+</body>
+</html>

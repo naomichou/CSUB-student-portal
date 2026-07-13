@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSUB Student Portal — Sign In</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    body { background: #003366; }
+
+    .login-wrapper {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+
+    .login-header {
+      text-align: center;
+      margin-bottom: 2rem;
+      color: #fff;
+    }
+
+    .login-header .logo-box {
+      width: 64px;
+      height: 64px;
+      background: #FFC72C;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: #003366;
+      margin: 0 auto 1rem;
+    }
+
+    .login-header h1 {
+      font-size: 1.5rem;
+      color: #fff;
+      margin-bottom: 0.25rem;
+    }
+
+    .login-header p {
+      color: rgba(255,255,255,0.7);
+      font-size: 0.9rem;
+      margin: 0;
+    }
+
+    .login-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 2.25rem 2rem;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+    }
+
+    .login-card h2 {
+      font-size: 1.2rem;
+      color: #003366;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .divider-text {
+      text-align: center;
+      margin: 1rem 0;
+      font-size: 0.82rem;
+      color: #999;
+    }
+
+    .forgot-link {
+      font-size: 0.85rem;
+      color: #003366;
+      cursor: pointer;
+      text-align: right;
+      display: block;
+      margin-top: -0.5rem;
+      margin-bottom: 1rem;
+    }
+    .forgot-link:hover { text-decoration: underline; }
+
+    .reset-panel {
+      background: #f0f4fb;
+      border: 1px solid #dde3ee;
+      border-radius: 8px;
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .reset-panel h3 {
+      font-size: 0.95rem;
+      color: #003366;
+      margin-bottom: 0.75rem;
+    }
+
+    .first-gen-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #FFC72C;
+      color: #003366;
+      border-radius: 20px;
+      padding: 0.3rem 0.9rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .footer-login {
+      text-align: center;
+      margin-top: 1.5rem;
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.55);
+    }
+  </style>
+</head>
+<body>
+  <div class="login-wrapper">
+    <div class="login-header">
+      <div class="logo-box">CS</div>
+      <h1>California State University</h1>
+      <p>Bakersfield — Student Information Portal</p>
+    </div>
+
+    <div class="login-card">
+      <div class="first-gen-badge">&#9733; First Generation Student Portal</div>
+
+      <h2>Sign In to MyCSUB</h2>
+
+      <!-- Login Form -->
+      <div id="loginForm">
+        <div class="form-group">
+          <label class="form-label" for="email">Campus Email</label>
+          <input class="form-control" type="email" id="email"
+                 placeholder="sofia.reyes@csub.edu" value="sofia.reyes@csub.edu" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="password">Password</label>
+          <input class="form-control" type="password" id="password"
+                 placeholder="Runner123!" value="Runner123!" />
+        </div>
+
+        <a class="forgot-link" id="forgotToggle">Forgot your password?</a>
+
+        <div id="loginAlert" class="alert alert-success hidden">
+          <span class="alert-icon">&#10003;</span>
+          <span id="loginAlertMsg"></span>
+        </div>
+
+        <button class="btn btn-primary btn-full" id="loginBtn" onclick="doLogin()">
+          Sign In
+        </button>
+      </div>
+
+      <!-- Forgot Password Panel -->
+      <div id="resetPanel" class="reset-panel hidden">
+        <h3>Reset Your Password</h3>
+        <p style="font-size:0.88rem;color:#555;margin-bottom:0.75rem;">
+          Enter your campus email and we will send you a reset link.
+        </p>
+        <div class="form-group">
+          <label class="form-label" for="resetEmail">Campus Email</label>
+          <input class="form-control" type="email" id="resetEmail"
+                 placeholder="sofia.reyes@csub.edu" value="sofia.reyes@csub.edu" />
+        </div>
+        <div id="resetAlert" class="alert hidden" style="margin-bottom:0.75rem;"></div>
+        <div style="display:flex;gap:0.75rem;">
+          <button class="btn btn-outline" style="flex:1" onclick="hideReset()">Cancel</button>
+          <button class="btn btn-primary" style="flex:2" onclick="doReset()">Send Reset Link</button>
+        </div>
+      </div>
+
+      <div class="divider-text">Secure login powered by CSUB Identity Services</div>
+    </div>
+
+    <div class="footer-login">
+      &copy; 2024 California State University, Bakersfield &mdash;
+      <a href="#" style="color:#FFC72C;">Help</a> &middot;
+      <a href="#" style="color:#FFC72C;">Privacy</a>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/chat.js"></script>
+  <div id="root"></div>
+</body>
+</html>

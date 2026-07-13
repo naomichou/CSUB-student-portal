@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSUB Student Portal — Financial Aid</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .aid-summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .aid-total-box {
+      background: #003366;
+      color: #fff;
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      text-align: center;
+    }
+
+    .aid-total-box .value {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #FFC72C;
+    }
+
+    .aid-total-box .label {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.75);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-top: 0.2rem;
+    }
+
+    .aid-total-box.light {
+      background: #f0f4fb;
+      border: 1px solid #dde3ee;
+    }
+
+    .aid-total-box.light .value { color: #003366; }
+    .aid-total-box.light .label { color: #666; }
+
+    .aid-total-box.net-box {
+      background: #e8f5e9;
+      border: 1px solid #a5d6a7;
+    }
+
+    .aid-total-box.net-box .value { color: #2e7d32; }
+    .aid-total-box.net-box .label { color: #388e3c; }
+
+    .status-unavailable {
+      background: #fff8e1;
+      border: 2px solid #FFB300;
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .status-unavailable .status-icon {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .status-unavailable h3 {
+      color: #e65100;
+      margin-bottom: 0.5rem;
+    }
+
+    .status-unavailable p {
+      color: #5d4037;
+      font-size: 0.92rem;
+      margin-bottom: 1rem;
+    }
+
+    .added-course-note {
+      background: #fff8e1;
+      border-left: 4px solid #FFC72C;
+      padding: 0.75rem 1rem;
+      border-radius: 0 6px 6px 0;
+      font-size: 0.88rem;
+      margin-bottom: 1rem;
+      color: #5d4037;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+    <nav class="navbar">
+      <a class="navbar-brand" href="dashboard.html">
+        <div class="navbar-logo">CS</div>
+        <span>MyCSUB &mdash; <span class="brand-accent">Student Portal</span></span>
+      </a>
+      <ul class="navbar-nav">
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="register.html">Register</a></li>
+        <li><a href="financial-aid.html" class="active">Financial Aid</a></li>
+        <li><a href="index.html" class="btn-nav">Sign Out</a></li>
+      </ul>
+    </nav>
+
+    <main class="main-content">
+      <div class="flex-between mb-2">
+        <div>
+          <h2 class="text-navy">Financial Aid</h2>
+          <p class="text-muted" style="margin:0">Academic Year 2026–2027 &mdash; Fall Semester</p>
+        </div>
+        <a href="dashboard.html" class="btn btn-outline">Back to Dashboard</a>
+      </div>
+
+      <!-- Loading -->
+      <div id="loadingState" class="text-center mt-3">
+        <span class="spinner"></span>
+        <p class="text-muted mt-2">Loading financial aid information...</p>
+      </div>
+
+      <div id="mainContent" class="hidden">
+
+        <!-- Added Course Notice -->
+        <div id="addedCourseNote" class="added-course-note hidden">
+          <strong>Note:</strong> Your estimated cost includes <span id="addedCourseName"></span>
+          (<span id="addedCourseUnits"></span> units) recently added to your schedule.
+        </div>
+
+        <!-- Cost Summary -->
+        <div class="aid-summary">
+          <div class="aid-total-box">
+            <div class="value" id="totalCostDisplay">—</div>
+            <div class="label">Estimated Semester Cost</div>
+          </div>
+          <div class="aid-total-box light">
+            <div class="value" id="totalAidDisplay">—</div>
+            <div class="label">Total Aid Awarded</div>
+          </div>
+          <div class="aid-total-box net-box">
+            <div class="value" id="netCostDisplay">—</div>
+            <div class="label">Estimated Balance After Aid</div>
+          </div>
+        </div>
+
+        <!-- Aid Package Breakdown -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Aid Awards — Fall 2026</span>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Award Name</th>
+                  <th>Type</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                  <th>Disbursement</th>
+                </tr>
+              </thead>
+              <tbody id="awardsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Aid Status Warning -->
+        <div class="status-unavailable">
+          <div class="status-icon">&#9888;</div>
+          <h3>Financial Aid Status: Pending Review</h3>
+          <p id="statusMessage">
+            Your financial aid package is currently under review.
+            Disbursement status is not available at this time.
+            Please contact the Financial Aid office for assistance.
+          </p>
+          <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+            <a href="escalation.html" class="btn btn-primary">Connect with a Financial Aid Advisor</a>
+            <a href="dashboard.html" class="btn btn-outline">Return to Dashboard</a>
+          </div>
+        </div>
+
+        <!-- Cost Breakdown Detail -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Tuition Cost Breakdown</span>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr><th>Item</th><th>Amount</th></tr>
+              </thead>
+              <tbody id="costTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </div><!-- /mainContent -->
+    </main>
+
+    <footer class="footer">
+      &copy; 2024 California State University, Bakersfield
+    </footer>
+  </div>
+
+  <script src="js/financial-aid.js"></script>
+  <script src="js/chat.js"></script>
+  <div id="root"></div>
+</body>
+</html>

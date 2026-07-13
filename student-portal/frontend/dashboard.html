@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSUB Student Portal — Dashboard</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .profile-hero {
+      background: linear-gradient(135deg, #003366 0%, #004a99 100%);
+      color: #fff;
+      border-radius: 10px;
+      padding: 1.75rem 2rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .profile-avatar {
+      width: 72px;
+      height: 72px;
+      background: #FFC72C;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: #003366;
+      flex-shrink: 0;
+    }
+
+    .profile-info h1 {
+      font-size: 1.4rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .profile-info p {
+      color: rgba(255,255,255,0.8);
+      font-size: 0.9rem;
+      margin: 0;
+    }
+
+    .profile-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.6rem;
+    }
+
+    .tag {
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: #fff;
+      border-radius: 20px;
+      padding: 0.2rem 0.75rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .tag-gold {
+      background: #FFC72C;
+      border-color: #FFC72C;
+      color: #003366;
+    }
+
+    .action-bar {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .new-course-row {
+      background: #fff8e1;
+      border-left: 4px solid #FFC72C;
+    }
+
+    .new-course-row td { font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+    <nav class="navbar">
+      <a class="navbar-brand" href="dashboard.html">
+        <div class="navbar-logo">CS</div>
+        <span>MyCSUB &mdash; <span class="brand-accent">Student Portal</span></span>
+      </a>
+      <ul class="navbar-nav">
+        <li><a href="dashboard.html" class="active">Dashboard</a></li>
+        <li><a href="register.html">Register</a></li>
+        <li><a href="financial-aid.html">Financial Aid</a></li>
+        <li><a href="index.html" class="btn-nav">Sign Out</a></li>
+      </ul>
+    </nav>
+
+    <main class="main-content">
+      <!-- Loading state -->
+      <div id="loadingState" class="text-center mt-3">
+        <span class="spinner"></span>
+        <p class="text-muted mt-2">Loading your student record...</p>
+      </div>
+
+      <!-- Main content (hidden until loaded) -->
+      <div id="mainContent" class="hidden">
+
+        <!-- Profile Hero -->
+        <div class="profile-hero">
+          <div class="profile-avatar" id="avatarInitials">SR</div>
+          <div class="profile-info">
+            <h1 id="studentName">Sofia Reyes</h1>
+            <p id="studentMeta">Junior &mdash; Political Science (B.A.) &mdash; CSUB-2024-8847</p>
+            <div class="profile-tags">
+              <span class="tag tag-gold">First Generation</span>
+              <span class="tag" id="studentYear">Junior</span>
+              <span class="tag" id="studentStatus">Active</span>
+              <span class="tag">Expected Graduation: <span id="gradDate"></span></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stat-grid">
+          <div class="stat-box">
+            <div class="stat-value" id="gpa">—</div>
+            <div class="stat-label">GPA</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="totalCredits">—</div>
+            <div class="stat-label">Total Credits</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="semesterUnits">—</div>
+            <div class="stat-label">Units This Semester</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="courseCount">—</div>
+            <div class="stat-label">Enrolled Courses</div>
+          </div>
+        </div>
+
+        <!-- Action Bar -->
+        <div class="action-bar">
+          <a href="register.html" class="btn btn-gold">+ Register for a Course</a>
+          <a href="financial-aid.html" class="btn btn-outline">Financial Aid</a>
+        </div>
+
+        <!-- Enrolled Courses -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Enrolled Courses — Fall 2026</span>
+            <span class="badge badge-navy" id="semesterBadge">Fall 2026</span>
+          </div>
+          <div id="newCourseAlert" class="alert alert-success hidden">
+            <span class="alert-icon">&#10003;</span>
+            <span id="newCourseAlertMsg"></span>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Course Code</th>
+                  <th>Course Title</th>
+                  <th>Units</th>
+                  <th>Instructor</th>
+                  <th>Schedule</th>
+                  <th>Room</th>
+                </tr>
+              </thead>
+              <tbody id="coursesTableBody">
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Advisor Info -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Academic Advisor</span>
+          </div>
+          <p><strong id="advisorName"></strong> &mdash; <a id="advisorEmail" href="#"></a></p>
+          <p class="text-muted" style="font-size:0.88rem;">
+            For scheduling, degree progress, and academic concerns, contact your advisor directly.
+          </p>
+        </div>
+
+      </div><!-- /mainContent -->
+    </main>
+
+    <footer class="footer">
+      &copy; 2024 California State University, Bakersfield &mdash;
+      <a href="#">Privacy Policy</a> &middot; <a href="#">Accessibility</a>
+    </footer>
+  </div>
+
+  <script src="js/dashboard.js"></script>
+  <script src="js/chat.js"></script>
+  <div id="root"></div>
+</body>
+</html>
